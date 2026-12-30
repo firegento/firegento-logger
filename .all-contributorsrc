@@ -243,6 +243,15 @@
       "contributions": [
         "doc"
       ]
+    },
+    {
+      "login": "mautz-et-tong",
+      "name": "Andreas Mautz",
+      "avatar_url": "https://avatars.githubusercontent.com/u/12797503?v=4",
+      "profile": "https://github.com/mautz-et-tong",
+      "contributions": [
+        "code"
+      ]
     }
   ],
   "contributorsPerLine": 7
