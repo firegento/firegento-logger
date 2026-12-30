@@ -253,9 +253,9 @@ return array(
             'dev_requirement' => false,
         ),
         'symfony/http-client' => array(
-            'pretty_version' => 'v5.4.53',
-            'version' => '5.4.53.0',
-            'reference' => 'b9bb0c36216de55c64c4cc904fab1c3e8765a996',
+            'pretty_version' => 'v5.4.56',
+            'version' => '5.4.56.0',
+            'reference' => '979468e41c5882435793215112a5d9db54715df4',
             'type' => 'library',
             'install_path' => __DIR__ . '/symfony/http-client',
             'aliases' => array(),
