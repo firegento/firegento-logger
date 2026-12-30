@@ -51,6 +51,8 @@ class FireGento_Logger_Model_Sentry extends FireGento_Logger_Model_Abstract
 
     protected static $_isInitialized = false;
 
+    protected static $_missingSdkReported = false;
+
     public function __construct($fileName = NULL)
     {
         $this->_fileName = $fileName ? basename($fileName) : NULL;
@@ -69,8 +71,14 @@ class FireGento_Logger_Model_Sentry extends FireGento_Logger_Model_Abstract
             if (!$dsn) {
                 return false;
             }
-            require_once Mage::getBaseDir('lib') . DS . 'sentry' . DS .  'Autoloader.php';
-            Sentry_Autoloader::register();
+            // The SDK is installed by composer; its functions file is loaded with vendor/autoload.php.
+            if (!function_exists('Sentry\\init')) {
+                if (!self::$_missingSdkReported) {
+                    self::$_missingSdkReported = true;
+                    error_log('FireGento_Logger: Sentry target is configured, but sentry/sentry is not installed via composer.');
+                }
+                return false;
+            }
 
             //The options
             // "curl_method",

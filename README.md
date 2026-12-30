@@ -52,6 +52,11 @@ Installation Instructions
 - You can copy the files from the folders of this repository to the same folders of your installation
 
 
+### Sentry
+- The Sentry SDK is not bundled. With the composer installation it is installed automatically as dependency `sentry/sentry`.
+- With modman or a manual copy, run `composer require sentry/sentry:^4.40` in your Magento installation. `vendor/autoload.php`
+  has to be loaded by Magento (OpenMage does this out of the box).
+
 ### Installation in ALL CASES
 * Clear the cache, logout from the admin panel and then login again.
 
