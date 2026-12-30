@@ -28,6 +28,10 @@ and in case of changing packages also the discovery strategy fakers:
 for common classes and common psr 17 classes. The Faker for the installed versions should work fine if `installed.php` 
 is adopted. 
 
+Do not copy the `composer.json` files of the packages. They are not used at runtime, but Dependabot reads their version
+ranges (including `require-dev`) and reports alerts for packages that are not shipped here. The versions actually shipped
+are listed in `installed.php`; check those against the security advisories when updating.
+
 ## Requirements
 
 * http-interop/http-factory-guzzle                                
